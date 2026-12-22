@@ -12,6 +12,12 @@ jobs:
           python-version: '3.12'
       - run: python tools/build.py
       - run: python tools/check.py
+      - name: Verify preview indexing protection
+        env:
+          WORKERS_CI_BRANCH: codex/ci-preview
+        run: |
+          python tools/build.py
+          python tools/check.py
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
