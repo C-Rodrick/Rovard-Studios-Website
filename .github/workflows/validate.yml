@@ -12,3 +12,7 @@ jobs:
           python-version: '3.12'
       - run: python tools/build.py
       - run: python tools/check.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npx --yes wrangler@4.177.0 deploy --dry-run

@@ -11,11 +11,13 @@ Edit website content in `public/`. The build preserves existing designs and form
 
 ## Cloudflare Git configuration
 
-Create a **new Git-integrated Pages project** and connect GitHub repository `C-Rodrick/Rovard-Studios-Website`. Cloudflare does not allow converting an existing Direct Upload project into a Git-integrated project: https://developers.cloudflare.com/pages/get-started/direct-upload/
+The live service is the existing **static-assets Worker** named `rovard-studios`, with custom domain `rovardstudio.com`. It is not a Pages project. The verified manual production deployment is version `4a3a5c75` from December 10, 2026.
 
-Select production branch `main`, framework preset None, build command `python tools/build.py`, output directory `dist`, and Python version 3.12. Leave the root directory blank. Validate the generated pages.dev preview and send a real test enquiry before moving the production custom domain. Keep the existing deployment available for rollback. Domain changes require a separate reviewed cutover. Do not deploy the repository root.
+In this Worker's Settings > Builds, connect `C-Rodrick/Rovard-Studios-Website`, production branch `main`, root directory blank, build command `python tools/build.py && python tools/check.py`, and deploy command `npx --yes wrangler@4.177.0 deploy`. The checked-in `wrangler.json` selects `dist/`, preserves the existing Worker name, custom domain and compatibility date, and serves missing routes as real 404 responses. No new Pages project or domain migration is needed. Use Python 3.12 or newer and Node 24.
 
-Non-main branch builds are marked noindex through both HTML and response headers. Production canonicals always point to https://rovardstudio.com/.
+For branch previews use `npx --yes wrangler@4.177.0 preview`. A build with `WORKERS_CI_BRANCH` other than `main` receives noindex controls. Keep the existing deployment available for rollback. Review a build before enabling production deployment and test one real enquiry after release.
+
+Non-main Worker or Pages builds are marked noindex through both HTML and response headers. Production canonicals always point to https://rovardstudio.com/. CI checks the generated website and runs Wrangler's non-deploying dry run against the exact pinned CLI release.
 
 ## Repository maintenance
 

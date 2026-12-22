@@ -21,7 +21,8 @@ def build():
             raise ValueError('Refusing to remove an unexpected output path')
         shutil.rmtree(OUT)
     shutil.copytree(SOURCE, OUT, dirs_exist_ok=True)
-    preview = bool(os.environ.get('CF_PAGES_BRANCH') and os.environ['CF_PAGES_BRANCH'] != 'main')
+    branch = os.environ.get('WORKERS_CI_BRANCH') or os.environ.get('CF_PAGES_BRANCH')
+    preview = bool(branch and branch != 'main')
     sitemap = ET.Element(f'{{{NS}}}urlset')
     count = 0
     for page in sorted(OUT.rglob('*.html')):
