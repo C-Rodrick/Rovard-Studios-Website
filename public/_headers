@@ -1,0 +1,35 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/img/*
+  Cache-Control: public, max-age=86400
+
+/fonts/*
+  Cache-Control: public, max-age=86400
+
+/video/*
+  Cache-Control: public, max-age=2592000
+
+/site.css
+  Cache-Control: public, max-age=3600
+
+/site.js
+  Cache-Control: public, max-age=3600
+
+/afaa-pay/*
+  X-Robots-Tag: noindex, follow
+
+/northstar-capital/*
+  X-Robots-Tag: noindex, follow
+
+/vita-house/*
+  X-Robots-Tag: noindex, follow
+
+/mason-rowe/*
+  X-Robots-Tag: noindex, follow
+
+/rationale/*
+  X-Robots-Tag: noindex, follow

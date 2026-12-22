@@ -1,0 +1,17 @@
+# Old rovardstudio.com pages that the new site replaces (keeps Google links and bookmarks working)
+/start /contact/ 301
+/start/* /contact/ 301
+/services /#services 301
+/services/* /#services 301
+/blog /work/ 301
+/blog/* /work/ 301
+/fr / 301
+/fr/* / 301
+/privacy / 302
+/privacy/* / 302
+/terms / 302
+/terms/* / 302
+/cookies / 302
+/cookies/* / 302
+/motion-video/* /work/rovard-studios-brand-film/ 301
+/flyer/* /work/flyer-wall/ 301
