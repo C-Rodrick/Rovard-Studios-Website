@@ -6,6 +6,7 @@ import os
 import re
 import shutil
 import xml.etree.ElementTree as ET
+from growth import generate
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'public'
@@ -21,6 +22,7 @@ def build():
             raise ValueError('Refusing to remove an unexpected output path')
         shutil.rmtree(OUT)
     shutil.copytree(SOURCE, OUT, dirs_exist_ok=True)
+    generate(OUT)
     branch = os.environ.get('WORKERS_CI_BRANCH') or os.environ.get('CF_PAGES_BRANCH')
     preview = bool(branch and branch != 'main')
     sitemap = ET.Element(f'{{{NS}}}urlset')
@@ -49,6 +51,8 @@ def build():
                 crumbs = [{'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': DOMAIN + '/'}]
                 if rel.startswith('work/') and rel != 'work/index.html':
                     crumbs.append({'@type': 'ListItem', 'position': 2, 'name': 'Work', 'item': DOMAIN + '/work/'})
+                elif rel.startswith('services/') and rel != 'services/index.html':
+                    crumbs.append({'@type': 'ListItem', 'position': 2, 'name': 'Services', 'item': DOMAIN + '/services/'})
                 crumbs.append({'@type': 'ListItem', 'position': len(crumbs) + 1, 'name': label, 'item': url})
                 data = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
                     *crumbs]}

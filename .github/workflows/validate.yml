@@ -21,4 +21,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - run: node --check public/project-planner.js
+      - run: node --check public/contact-context.js
       - run: npx --yes wrangler@4.177.0 deploy --dry-run
