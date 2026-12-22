@@ -17,6 +17,8 @@ Edit website content in `public/`. The build preserves existing designs and form
 
 `public/growth.css` controls the new editorial layouts and tool. Original project imagery is reused. Research sources and factual boundaries are documented in `docs/SEARCH-AND-CONTENT.md`.
 
+The development-only Chromium checks live in `tools/browser-tests/`, with an exact dependency version and lockfile. After building, install them with `npm ci --prefix tools/browser-tests --ignore-scripts`, install Chromium using `node tools/browser-tests/node_modules/@playwright/test/cli.js install chromium`, and run `node tools/browser-tests/node_modules/@playwright/test/cli.js test --config tools/browser-tests/playwright.config.cjs`. CI installs the Linux browser dependencies and uploads screenshots and a test report. Browser packages are never included in `dist/` or loaded by visitors.
+
 ## Cloudflare Git configuration
 
 The live service is the existing **static-assets Worker** named `rovard-studios`, with custom domain `rovardstudio.com`. It is not a Pages project. The verified manual production deployment is version `4a3a5c75` from December 10, 2026.

@@ -9,3 +9,5 @@ __pycache__/
 Thumbs.db
 *.log
 .wrangler/
+tools/browser-tests/test-results/
+tools/browser-tests/playwright-report/

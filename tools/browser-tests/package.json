@@ -1,0 +1,9 @@
+{
+  "name": "rovard-planner-browser-tests",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Development-only browser verification; never deployed with the website.",
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  }
+}
