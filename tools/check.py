@@ -4,6 +4,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 import json
+import os
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1] / 'dist'
@@ -49,6 +50,8 @@ class Document(HTMLParser):
 
 
 def check():
+    branch = os.environ.get('WORKERS_CI_BRANCH') or os.environ.get('CF_PAGES_BRANCH')
+    preview = bool(branch and branch != 'main')
     urls = [e.text for e in ET.parse(ROOT / 'sitemap.xml').findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
     assert len(urls) == len(set(urls)), 'Duplicate sitemap URLs'
     titles = []
@@ -61,7 +64,10 @@ def check():
         assert doc.title and doc.description, f'Missing metadata: {url}'
         assert doc.h1 == 1, f'Expected one h1: {url}'
         assert doc.canonicals == [url], f'Incorrect canonical: {url}'
-        assert 'noindex' not in doc.robots, f'Production page is noindexed: {url}'
+        if preview:
+            assert 'noindex' in doc.robots, f'Preview page is indexable: {url}'
+        else:
+            assert 'noindex' not in doc.robots, f'Production page is noindexed: {url}'
         for link in doc.links:
             parts = urlsplit(link)
             if parts.scheme and not link.startswith(DOMAIN + '/'): continue
@@ -72,7 +78,10 @@ def check():
             if not target.is_file(): failures.append(f'{page.relative_to(ROOT)} -> {link}')
     assert not failures, 'Missing internal targets:\n' + '\n'.join(sorted(set(failures)))
     assert all(n == 1 for n in Counter(titles).values()), 'Duplicate titles'
-    print(f'PASS: {len(urls)} routes; unique titles, descriptions, h1s, canonicals, JSON-LD and internal resources.')
+    if preview:
+        headers = (ROOT / '_headers').read_text(encoding='utf-8')
+        assert '\n/*\n  X-Robots-Tag: noindex, nofollow\n' in headers, 'Preview lacks global noindex header'
+    print(f'PASS: {len(urls)} routes; unique titles, descriptions, h1s, canonicals, JSON-LD, internal resources and {"preview" if preview else "production"} indexing.')
 
 
 if __name__ == '__main__':
