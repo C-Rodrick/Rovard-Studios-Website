@@ -13,8 +13,6 @@
     running.add(animation);
     animation.finished.then(() => running.delete(animation), () => running.delete(animation));
   }
-  const title = document.querySelector('#hero-title');
-  if (title) reveal(title, 10);
   let observer;
   if ('IntersectionObserver' in window) {
     observer = new IntersectionObserver(entries => {
