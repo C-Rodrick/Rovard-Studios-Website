@@ -29,6 +29,10 @@ For branch previews use `npx --yes wrangler@4.177.0 preview`. A build with `WORK
 
 Non-main Worker or Pages builds are marked noindex through both HTML and response headers. Production canonicals always point to https://rovardstudio.com/. CI checks the generated website and runs Wrangler's non-deploying dry run against the exact pinned CLI release.
 
+## Christmas treatment
+
+`tools/christmas.py` adds a temporary Santa-hat overlay to the original header logo, a greeting ribbon and a footer greeting on studio pages. The existing hero and client logo section stay intact. No moving snow, sound, external assets or visitor dependencies are added. `public/christmas.css` styles the decorations. The season ends after January 6, 2027 (UTC); subsequent builds omit the treatment, and `public/christmas.js` hides it on already-built pages after expiry. Set `ENABLED = False` and rebuild to remove it early. The original logo file is unchanged.
+
 ## Reviews and mobile navigation
 
 `tools/home_design.py` improves selected-work layouts and review styling through `public/home-design.css`. The original hero, headline, moving work strip and “Brands that trust us” section are preserved directly from `public/index.html` and `public/site.css`. `public/home-design.js` adds short, one-time project reveals with reduced-motion support. Browser checks cover 360px, 390px, 820px and 1440px layouts, project links and no-script navigation.
