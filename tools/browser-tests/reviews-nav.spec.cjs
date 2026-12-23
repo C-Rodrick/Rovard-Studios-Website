@@ -31,7 +31,11 @@ test('review form uses confirmed status, retains failed drafts and offers Google
 test('review invitation fits a small phone and validates before submission',async({page})=>{
   await page.setViewportSize({width:360,height:800});await page.goto('/#reviews');
   const overflow=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,elements:[...document.querySelectorAll('main *')].filter(el=>el.getBoundingClientRect().right>innerWidth+1).map(el=>({tag:el.tagName,class:el.className,right:el.getBoundingClientRect().right})).slice(0,15)}));
-  expect(overflow.scroll,JSON.stringify(overflow)).toBeLessThanOrEqual(overflow.width);
+  // Browsers can round fractional page dimensions up by one CSS pixel.
+  expect(overflow.scroll,JSON.stringify(overflow)).toBeLessThanOrEqual(overflow.width+1);
+  for(const selector of ['#review-form','#review-name','#review-town','#review-service','#review-text']){
+    const box=await page.locator(selector).boundingBox();expect(box.x).toBeGreaterThanOrEqual(0);expect(box.x+box.width).toBeLessThanOrEqual(360);
+  }
   const form=page.locator('#review-form');
   expect(await form.evaluate(el=>el.checkValidity())).toBe(false);
   await expect(form.getByRole('radio')).toHaveCount(5);
