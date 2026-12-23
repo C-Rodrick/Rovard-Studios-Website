@@ -29,8 +29,6 @@ For branch previews use `npx --yes wrangler@4.177.0 preview`. A build with `WORK
 
 Non-main Worker or Pages builds are marked noindex through both HTML and response headers. Production canonicals always point to https://rovardstudio.com/. CI checks the generated website and runs Wrangler's non-deploying dry run against the exact pinned CLI release.
 
-## Repository maintenance
-
 ## Reviews and mobile navigation
 
 `tools/site_extras.py` adds the homepage review invitation and bottom navigation to studio pages. `public/site-extras.css` replaces the hamburger below 960px and reserves safe-area space. The Google review URL comes from the studio's existing review campaign.
@@ -38,6 +36,8 @@ Non-main Worker or Pages builds are marked noindex through both HTML and respons
 `src/reviews-worker.js` handles only `/api/reviews` before static assets. It validates the origin, rating, name, service, text length and honeypot, and forwards labelled reviews to the existing Google Apps Script inbox/sheet integration. Success requires an upstream `{ "ok": true }` response; errors retain the visitor's draft. `public/reviews.js` progressively enhances the native POST form. Tests mock delivery and never create a real review.
 
 Moderate reviews in the existing inbox/sheet. Publish only when the recorded permission is YES, and do not filter requests by rating. The on-site form and Google reviews are separate; submitting one does not post the other. No testimonials or aggregate ratings are generated automatically. Test the first real review receipt in the existing mailbox/sheet after deployment.
+
+## Repository maintenance
 
 Keep production runtime files in `public/` and build scripts in `tools/`. Keep credentials, raw artwork, private client files, archives and generated output outside version control. Preserve old branches until their work is reviewed; do not force-push or rewrite history to clean up the website. Enable pull request reviews and required build checks for main in GitHub settings.
 

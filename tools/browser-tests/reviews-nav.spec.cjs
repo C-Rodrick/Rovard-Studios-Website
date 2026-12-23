@@ -25,5 +25,20 @@ test('review form uses confirmed status, retains failed drafts and offers Google
   await page.route('**/api/reviews',route=>route.fulfill({status:202,contentType:'application/json',body:JSON.stringify({ok:true,message:'TEST received for moderation'})}));
   await form.getByRole('button',{name:'Submit review'}).click();await expect(page.locator('#review-status')).toContainText('TEST received for moderation');
   await expect(page.locator('#review-text')).toHaveValue('');
-  await page.locator('#reviews').screenshot({path:test.info().outputPath('review-section-desktop.png')});
+  await page.locator('#reviews').evaluate(el=>window.scrollTo(0,el.offsetTop-110));
+  await page.screenshot({path:test.info().outputPath('review-section-desktop.png'),fullPage:false});
+});
+test('review invitation fits a small phone and validates before submission',async({page})=>{
+  await page.setViewportSize({width:360,height:800});await page.goto('/#reviews');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  const form=page.locator('#review-form');
+  expect(await form.evaluate(el=>el.checkValidity())).toBe(false);
+  await expect(form.getByRole('radio')).toHaveCount(5);
+  await form.getByRole('radio',{name:'1 star',exact:true}).check();
+  await page.getByLabel('Your name *',{exact:true}).fill('Phone reviewer');
+  await page.getByLabel('What did we work on? *',{exact:true}).selectOption('Brand identity');
+  await page.getByLabel('Your review *',{exact:true}).fill('A clear and thoughtful creative experience.');
+  expect(await form.evaluate(el=>el.checkValidity())).toBe(true);
+  await page.locator('#reviews').evaluate(el=>window.scrollTo(0,el.offsetTop-90));
+  await page.screenshot({path:test.info().outputPath('review-section-mobile.png'),fullPage:false});
 });
