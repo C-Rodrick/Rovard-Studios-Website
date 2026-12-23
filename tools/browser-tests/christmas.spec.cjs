@@ -14,6 +14,11 @@ test('Christmas decoration keeps the signature hero and works across studio page
     await expect(page.locator('.hdr .logo')).toHaveAttribute('aria-label','ROVARD STUDIOS, home');
     for(const width of [1440,390,360]){
       await page.setViewportSize({width,height:900});
+      const hat=await page.locator('.hdr .christmas-hat').boundingBox();
+      const logo=await page.locator('.hdr .logo').boundingBox();
+      expect(hat.y).toBeGreaterThanOrEqual(0);
+      expect(hat.y).toBeLessThan(logo.y);
+      expect(hat.height).toBeGreaterThan(logo.height*.25);
       expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+1);
       await page.screenshot({path:test.info().outputPath((path==='/'?'christmas-home-':'christmas-project-')+width+'.png'),animations:'disabled'});
     }
