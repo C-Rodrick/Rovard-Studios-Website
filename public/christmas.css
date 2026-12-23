@@ -1,6 +1,7 @@
 /* Temporary accents: the permanent logo, brand palette and layouts stay intact. */
 [data-seasonal-decoration] { display: none; }
 body[data-seasonal="christmas"] .christmas-hat { display: inline; }
+body[data-seasonal="christmas"] .hdr .logo svg { overflow: visible; }
 body[data-seasonal="christmas"] .christmas-ribbon { display: block; color: #f9f6ed; background: #142957; border-bottom: 2px solid #dbc16c; }
 .christmas-ribbon .wrap { display: flex; align-items: center; justify-content: center; gap: 1rem; min-height: 40px; padding-top: .5rem; padding-bottom: .5rem; }
 .christmas-ribbon p { font-size: .75rem; font-weight: 600; letter-spacing: .025em; }
