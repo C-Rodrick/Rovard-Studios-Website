@@ -8,6 +8,7 @@ import shutil
 import xml.etree.ElementTree as ET
 from growth import generate
 from site_extras import generate as generate_extras
+from home_design import generate as generate_home
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'public'
@@ -25,6 +26,7 @@ def build():
     shutil.copytree(SOURCE, OUT, dirs_exist_ok=True)
     generate(OUT)
     generate_extras(OUT)
+    generate_home(OUT)
     branch = os.environ.get('WORKERS_CI_BRANCH') or os.environ.get('CF_PAGES_BRANCH')
     preview = bool(branch and branch != 'main')
     sitemap = ET.Element(f'{{{NS}}}urlset')
