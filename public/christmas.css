@@ -1,0 +1,22 @@
+/* Temporary accents: the permanent logo, brand palette and layouts stay intact. */
+[data-seasonal-decoration] { display: none; }
+body[data-seasonal="christmas"] .christmas-hat { display: inline; }
+body[data-seasonal="christmas"] .christmas-ribbon { display: block; color: #f9f6ed; background: #142957; border-bottom: 2px solid #dbc16c; }
+.christmas-ribbon .wrap { display: flex; align-items: center; justify-content: center; gap: 1rem; min-height: 40px; padding-top: .5rem; padding-bottom: .5rem; }
+.christmas-ribbon p { font-size: .75rem; font-weight: 600; letter-spacing: .025em; }
+.christmas-ribbon svg { color: #f5d878; width: 15px; height: 15px; flex: none; }
+.christmas-ribbon-note { font-size: .6875rem; color: #dce4f2; border-left: 1px solid #6a7895; padding-left: 1rem; }
+body[data-seasonal="christmas"] .christmas-wishes { display: block; background: #142957; color: #f9f6ed; padding: 2.5rem 0; border-top: 2px solid #dbc16c; }
+.christmas-wishes .wrap { display: flex; align-items: center; justify-content: center; gap: clamp(1.5rem,6vw,5rem); text-align: center; }
+.christmas-wishes svg { color: #f5d878; width: clamp(18px,3vw,32px); height: auto; flex: none; }
+.christmas-wishes-title { font: 650 clamp(1.5rem,3vw,2.4rem)/1.1 var(--display); letter-spacing: -.025em; margin-bottom: .6rem; }
+.christmas-wishes-title + p { font-size: .8125rem; color: #dce4f2; max-width: 52ch; }
+@media (max-width:700px) {
+  .christmas-ribbon .wrap { gap: .6rem; min-height: 36px; }
+  .christmas-ribbon p { font-size: .625rem; text-align: center; }
+  .christmas-ribbon-note { display: none; }
+  .christmas-ribbon svg { width: 12px; height: 12px; }
+  .christmas-wishes .wrap { gap: 1rem; }
+  .christmas-wishes-title + p { font-size: .75rem; }
+}
+@media print { [data-seasonal-decoration] { display: none !important; } }
