@@ -11,7 +11,7 @@ test('Christmas decoration keeps the signature hero and works across studio page
     await expect(page.locator('.logo .christmas-hat')).toBeVisible();
     await expect(page.getByRole('complementary',{name:'Christmas greeting'})).toBeVisible();
     await expect(page.locator('.christmas-wishes')).toHaveCount(1);
-    await expect(page.locator('.logo')).toHaveAttribute('aria-label','ROVARD STUDIOS, home');
+    await expect(page.locator('.hdr .logo')).toHaveAttribute('aria-label','ROVARD STUDIOS, home');
     for(const width of [1440,390,360]){
       await page.setViewportSize({width,height:900});
       expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+1);
@@ -29,5 +29,5 @@ test('seasonal details automatically disappear after January 6',async({page})=>{
     await expect(page.locator('.christmas-wishes')).toBeHidden();
   }
   await expect(page.locator('.hero')).toBeVisible();
-  await expect(page.locator('.logo')).toBeVisible();
+  await expect(page.locator('.hdr .logo')).toBeVisible();
 });
