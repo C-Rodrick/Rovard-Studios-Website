@@ -21,9 +21,9 @@
 .home-hero .hero-loc { border-top: 1px solid var(--line); padding-top: 1.3rem; margin-top: clamp(2.5rem,5vw,4rem); gap: .65rem; font-size: .75rem; }
 .home-refined .clients { padding: 1.5rem 0 2rem; }
 .home-refined .clients .d2 { font: 500 .75rem/1.3 var(--text); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); margin-bottom: 1.5rem; }
-.home-refined .clients .lmq-t { animation: none; width: auto; display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; }
+.home-refined .clients .lmq-t { animation: none; width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--gut); display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: .75rem; }
 .home-refined .clients .lmq-t li[aria-hidden] { display: none; }
-.home-refined .clients .lmq-t li { width: 110px; height: 65px; margin: 0; padding: .6rem; flex: 0 0 110px; }
+.home-refined .clients .lmq-t li { width: 100%; height: 65px; margin: 0; padding: .6rem; border-radius: 2px; }
 .home-refined .clients .lmq-t img { max-height: 44px; }
 .home-refined .clients .lmq { mask-image: none; -webkit-mask-image: none; }
 .home-refined .featured { background: #fff; padding: clamp(3.5rem,7vw,7rem) 0; }
@@ -35,6 +35,7 @@
 .home-refined .preview-card:nth-child(2) { margin-top: 6rem; }
 .home-refined .preview-card > .project-image { display: block; overflow: hidden; background: #e8e9e4; }
 .home-refined .preview-card img { aspect-ratio: 1.2; object-fit: cover; transition: transform .6s var(--home-ease); }
+.home-refined .preview-card:first-child img { aspect-ratio: 4/5; }
 .home-refined .preview-card:nth-child(2) img { aspect-ratio: 1; }
 .home-refined .preview-card > div { padding: 1.4rem 0 0; }
 .home-refined .preview-card .kicker { font-size: .6875rem; margin-bottom: .6rem; }
@@ -75,8 +76,7 @@
   .hero-art { width: calc(100% - 14px); max-width: 440px; justify-self: center; transform: rotate(1.5deg); box-shadow: 7px 9px 0 #e1e3eb; }
   .hero-art img { aspect-ratio: 1.2; object-fit: cover; }
   .home-hero .hero-loc { margin-top: 2rem; padding-top: 1.1rem; }
-  .home-refined .clients .lmq-t { gap: .5rem; }
-  .home-refined .clients .lmq-t li { flex-basis: 90px; width: 90px; }
+  .home-refined .clients .lmq-t { grid-template-columns: repeat(3,minmax(0,1fr)); gap: .5rem; }
   .home-refined .featured .sec-head { display: grid; gap: 1rem; }
   .home-refined .featured .sec-head > .preview-link { justify-self: start; }
   .home-refined .preview-grid { grid-template-columns: minmax(0,1fr); gap: 2.75rem; }
