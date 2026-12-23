@@ -21,4 +21,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - run: node --check public/project-planner.js
+      - run: node --check public/contact-context.js
+      - name: Install development-only browser test dependencies
+        run: npm ci --prefix tools/browser-tests --ignore-scripts --no-audit --no-fund
+      - name: Install Chromium for functional verification
+        run: node tools/browser-tests/node_modules/@playwright/test/cli.js install --with-deps chromium
+      - name: Test planner handoff and responsive routes
+        run: node tools/browser-tests/node_modules/@playwright/test/cli.js test --config tools/browser-tests/playwright.config.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: planner-browser-verification
+          path: |
+            tools/browser-tests/test-results/
+            tools/browser-tests/playwright-report/
       - run: npx --yes wrangler@4.177.0 deploy --dry-run

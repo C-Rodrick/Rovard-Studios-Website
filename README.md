@@ -6,8 +6,18 @@ The homepage title and copy match the publicly readable production site. The own
 ## Build and preview
 
 Run `python tools/build.py`, then `python -m http.server 8000 --directory dist`.
-Run `python tools/check.py` after building to validate the 33 production routes and internal resources.
+Run `python tools/check.py` after building to validate the production routes and internal resources.
 Edit website content in `public/`. The build preserves existing designs and form integrations, sets canonical URLs, adds breadcrumbs, excludes demo sites from indexing and rebuilds the sitemap from production pages. No external dependencies are needed.
+
+## Service guides and project planner
+
+`tools/growth.py` generates the service hub, four service guides, the project brief builder and the additional project-reading notes. Update that module for their editorial content. The build also connects these pages through the shared navigation and footer. Keep new guides based on services and portfolio evidence the studio can substantiate.
+
+`public/project-planner.js` generates a rule-based brief in the visitor's browser. It never renders answers as HTML and never submits a form automatically. An explicit enquiry handoff stores the brief temporarily in same-tab session storage. `public/contact-context.js` consumes it into the existing editable message field. The existing external form endpoint is unchanged. `method="dialog"` keeps the planning form local even if JavaScript is disabled; a written checklist and regular enquiry link remain available.
+
+`public/growth.css` controls the new editorial layouts and tool. Original project imagery is reused. Research sources and factual boundaries are documented in `docs/SEARCH-AND-CONTENT.md`.
+
+The development-only Chromium checks live in `tools/browser-tests/`, with an exact dependency version and lockfile. After building, install them with `npm ci --prefix tools/browser-tests --ignore-scripts`, install Chromium using `node tools/browser-tests/node_modules/@playwright/test/cli.js install chromium`, and run `node tools/browser-tests/node_modules/@playwright/test/cli.js test --config tools/browser-tests/playwright.config.cjs`. CI installs the Linux browser dependencies and uploads screenshots and a test report. Browser packages are never included in `dist/` or loaded by visitors.
 
 ## Cloudflare Git configuration
 
