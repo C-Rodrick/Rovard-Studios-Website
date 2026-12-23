@@ -23,6 +23,7 @@ jobs:
           node-version: '24'
       - run: node --check public/project-planner.js
       - run: node --check public/contact-context.js
+      - run: node --test tools/review-worker.test.mjs
       - name: Install development-only browser test dependencies
         run: npm ci --prefix tools/browser-tests --ignore-scripts --no-audit --no-fund
       - name: Install Chromium for functional verification
