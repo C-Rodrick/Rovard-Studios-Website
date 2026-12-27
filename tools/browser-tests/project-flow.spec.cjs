@@ -28,6 +28,7 @@ test('next-project links follow final assets on desktop and mobile',async({page}
       expect(nav.y,slug).toBeGreaterThanOrEqual(end.y+end.height-1);
       const banner=await page.locator('section.band').boundingBox();expect(banner.y).toBeGreaterThanOrEqual(nav.y+nav.height-1);
       await next.evaluate(el=>window.scrollTo({top:el.offsetTop-110,behavior:'instant'}));
+      await expect.poll(()=>next.locator('img').evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
       await page.screenshot({path:test.info().outputPath('next-project-'+slug+'-'+width+'.png'),animations:'disabled'});
     }
   }
