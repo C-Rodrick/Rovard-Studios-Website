@@ -6,6 +6,7 @@ from urllib.parse import unquote, urlsplit
 import json
 import os
 import xml.etree.ElementTree as ET
+from project_flow import validate as validate_project_flow
 
 ROOT = Path(__file__).resolve().parents[1] / 'dist'
 DOMAIN = 'https://rovardstudio.com'
@@ -59,7 +60,10 @@ def check():
     for url in urls:
         page = ROOT / unquote(urlsplit(url).path).lstrip('/') / 'index.html'
         doc = Document()
-        doc.feed(page.read_text(encoding='utf-8'))
+        text = page.read_text(encoding='utf-8')
+        doc.feed(text)
+        if page.relative_to(ROOT).as_posix().startswith('work/'):
+            validate_project_flow(text, url)
         titles.append(doc.title)
         assert doc.title and doc.description, f'Missing metadata: {url}'
         assert doc.h1 == 1, f'Expected one h1: {url}'
