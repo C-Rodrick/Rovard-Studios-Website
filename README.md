@@ -45,6 +45,8 @@ Moderate reviews in the existing inbox/sheet. Publish only when the recorded per
 
 ## Repository maintenance
 
+`tools/project_flow.py` runs after content generation so each case study finishes with its next-project navigation. It brings any project continuation or generated explanatory sections into the case-study article before that link. It preserves all media and their order. The build and validation reject duplicated or misplaced next-project navigation; browser checks cover every case study and visual ordering on desktop and mobile. Put new project content inside the article before `nav.next`; keep the enquiry CTA and site footer outside the case study.
+
 Keep production runtime files in `public/` and build scripts in `tools/`. Keep credentials, raw artwork, private client files, archives and generated output outside version control. Preserve old branches until their work is reviewed; do not force-push or rewrite history to clean up the website. Enable pull request reviews and required build checks for main in GitHub settings.
 
 ## Search visibility
