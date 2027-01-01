@@ -1,0 +1,23 @@
+.about-tagline { font: 650 clamp(1.35rem,2.4vw,2rem)/1.2 var(--display); color: var(--blue); margin-top: 1.5rem; letter-spacing: -.025em; }
+.about-purpose { background: var(--white); border-top: 1px solid var(--line); }
+.about-purpose > .wrap > .d2 { margin-bottom: clamp(2rem,4vw,3.5rem); }
+.brand-purpose-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(2.5rem,6vw,6rem); }
+.brand-purpose-grid .d3 { color: var(--blue); margin-bottom: 1.25rem; }
+.brand-purpose-grid .lede { max-width: none; font-size: clamp(1.15rem,1.7vw,1.4rem); line-height: 1.65; }
+.brand-values-in { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr); gap: clamp(2rem,6vw,6rem); }
+.brand-values .kicker { color: var(--yellow); }
+.brand-values-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2.75rem 2rem; }
+.brand-values-list li { display: flex; align-items: start; gap: .8rem; min-width: 0; }
+.brand-value-number { flex: none; padding-top: .25rem; font-size: .75rem; color: var(--yellow); }
+.brand-values-list .d3 { font-size: clamp(1.25rem,1.8vw,1.6rem); margin-bottom: .75rem; }
+.brand-values-list p { font-size: .9375rem; color: #c9ccd6; line-height: 1.65; }
+.brand-promise blockquote { margin: 0; font: 650 clamp(1.75rem,3vw,2.75rem)/1.2 var(--display); letter-spacing: -.025em; max-width: 29ch; }
+.brand-thinking p + p { margin-top: 1.25rem; }
+@media (max-width:959px) {
+  .brand-values-in { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width:700px) {
+  .brand-purpose-grid { grid-template-columns: minmax(0,1fr); }
+  .brand-values-list { grid-template-columns: minmax(0,1fr); gap: 2rem; }
+  .brand-purpose-grid .lede { font-size: 1.125rem; }
+}
