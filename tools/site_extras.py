@@ -37,6 +37,7 @@ def generate(out):
             text=text.replace('</main>',review_section()+'</main>',1)
             text=text.replace('</head>','<script src="/reviews.js" defer></script></head>',1)
         text=re.sub(r'(<a href="[^"]*">Design rationale</a>)',r'<a href="/#reviews">Leave a review</a><br>\1',text)
+        text=re.sub(r'(<div class="ftr-brand">.*?</a>)',r'\1<p class="brand-tagline">Creativity Beyond Artificial</p>',text,count=1,flags=re.S)
         text=text.replace('</head>','<link rel="stylesheet" href="/site-extras.css"></head>',1)
         text=text.replace('</body>',navigation(rel)+'</body>',1)
         target.write_text(text,encoding='utf-8')
