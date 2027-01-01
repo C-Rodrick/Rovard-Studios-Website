@@ -1,0 +1,26 @@
+[data-new-year-decoration] { display: none; }
+body[data-seasonal="new-year"] .new-year-ribbon { display: block; color: #fff; background: var(--blue); border-bottom: 2px solid var(--yellow); }
+.new-year-ribbon .wrap { display: flex; align-items: center; justify-content: center; gap: 1rem; min-height: 40px; padding-top: .5rem; padding-bottom: .5rem; }
+.new-year-ribbon p { font-size: .75rem; font-weight: 600; }
+.new-year-ribbon svg { color: var(--yellow); width: 15px; height: 15px; flex: none; }
+.new-year-ribbon .wrap > span { font-size: .6875rem; border-left: 1px solid #a3afe9; padding-left: 1rem; }
+body[data-seasonal="new-year"] .new-year-wishes { display: block; padding: clamp(2.5rem,5vw,4rem) 0; color: #fff; background: var(--blue); border-top: 2px solid var(--yellow); }
+.new-year-wishes-in { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); align-items: center; gap: clamp(2rem,5vw,5rem); }
+.new-year-wishes .kicker { color: var(--yellow); }
+.new-year-wishes .d2 { max-width: 12ch; margin-bottom: 1.25rem; }
+.new-year-wishes .d2 + p { font-size: clamp(1.25rem,2vw,1.75rem); }
+.new-year-tagline { color: #e1e5ff; margin-top: 2rem; font-size: .875rem; }
+.new-year-art { display: block; width: min(100%,240px); justify-self: end; }
+.new-year-art img { width: 100%; height: auto; box-shadow: 0 12px 30px rgb(0 0 0 / 12%); }
+.new-year-art:focus-visible { outline-color: var(--yellow); }
+.new-year-confetti { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 95; pointer-events: none; }
+@media (max-width:700px) {
+  .new-year-ribbon .wrap { gap: .55rem; min-height: 36px; }
+  .new-year-ribbon p { font-size: .625rem; text-align: center; }
+  .new-year-ribbon .wrap > span { display: none; }
+  .new-year-ribbon svg { width: 12px; height: 12px; }
+  .new-year-wishes-in { grid-template-columns: minmax(0,1fr); }
+  .new-year-art { width: min(100%,200px); justify-self: start; }
+}
+@media (prefers-reduced-motion:reduce) { .new-year-confetti { display: none; } }
+@media print { [data-new-year-decoration], .new-year-confetti { display: none !important; } }
