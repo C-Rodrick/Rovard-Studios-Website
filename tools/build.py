@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 from growth import generate
 from site_extras import generate as generate_extras
 from home_design import generate as generate_home
-from christmas import generate as generate_christmas
+from new_year import generate as generate_new_year
 from project_flow import generate as generate_project_flow
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,7 +29,7 @@ def build():
     generate(OUT)
     generate_extras(OUT)
     generate_home(OUT)
-    generate_christmas(OUT)
+    generate_new_year(OUT)
     generate_project_flow(OUT)
     branch = os.environ.get('WORKERS_CI_BRANCH') or os.environ.get('CF_PAGES_BRANCH')
     preview = bool(branch and branch != 'main')

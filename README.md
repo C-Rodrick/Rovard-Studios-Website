@@ -29,9 +29,11 @@ For branch previews use `npx --yes wrangler@4.177.0 preview`. A build with `WORK
 
 Non-main Worker or Pages builds are marked noindex through both HTML and response headers. Production canonicals always point to https://rovardstudio.com/. CI checks the generated website and runs Wrangler's non-deploying dry run against the exact pinned CLI release.
 
-## Christmas treatment
+## January New Year celebration
 
-`tools/christmas.py` adds a temporary Santa-hat overlay to the original header logo, a greeting ribbon and a footer greeting on studio pages. The existing hero and client logo section stay intact. No moving snow, sound, external assets or visitor dependencies are added. `public/christmas.css` styles the decorations. The season ends after January 6, 2027 (UTC); subsequent builds omit the treatment, and `public/christmas.js` hides it on already-built pages after expiry. Set `ENABLED = False` and rebuild to remove it early. The original logo file is unchanged.
+`tools/new_year.py` adds New Year greetings to studio pages from January 1 through January 31, 2027 (UTC). `public/new-year.js` plays a silent 3.4-second blue, yellow and silver confetti burst on each fresh page load, including returning visits and restored Back/Forward pages. It never stores a visit flag. Mobile uses fewer pieces and a lower canvas resolution. The overlay ignores pointer input, removes itself after the burst and stops when the page is hidden or reduced motion is enabled. Visitors who prefer reduced motion receive the static greeting.
+
+The treatment expires on February 1 in both newly built and already-open pages. The runtime checks expiry while visible and when returning to a tab. Set `ENABLED = False` and rebuild to remove it early. The supplied New Year artwork is optimised as `public/img/new-year-2027.webp`, lazy-loaded in the seasonal footer greeting. The original logo is restored and the previous Christmas decoration files are removed. Browser tests cover fresh loads, cleanup, working navigation, mobile layout, reduced motion and February expiry.
 
 ## Reviews and mobile navigation
 
